@@ -139,13 +139,13 @@ function renderProgress(){
  const states=stageNames.map((n,i)=>'<div class="evo-stage '+(i<stage?'done':i===stage?'current':'')+'"><strong>'+(i<stage?'✓ ':i===stage?'● ':'🔒 ')+n+'</strong>'+(i<stage?'Fase ultrapassada':i===stage?'Em evolução':'Bloqueada por pré-requisitos')+'</div>');
  $('evolutionPath').innerHTML=states.join('');
  const next=milestones.find(m=>!completed.includes(m.id));
- if(!next){$('evoSummary').innerHTML='<b>Etapa evolutiva:</b> '+stageNames[stage]+'. Todos os grandes marcos previstos foram alcançados; a biodiversidade continua a diversificar-se.';return;}
+ if(!next){$('evoSummary').innerHTML='<b>Etapa evolutiva:</b> '+stageNames[stage]+'. Todos os grandes marcos previstos foram alcançados; a biodiversidade continua a diversificar-se.';$('milestoneStatus').innerHTML='<b>Todos os marcos principais foram alcançados.</b> A simulação continua com especiação, competição, doenças e adaptação ecológica.';return;}
  const missing=[];
  (next.requires||[]).filter(t=>!traits.has(t)).forEach(t=>missing.push(t.replace(/([A-Z])/g,' $1').toLowerCase()));
  (next.prior||[]).filter(id=>!completed.includes(id)).forEach(id=>missing.push(milestones.find(x=>x.id===id)?.title||id));
  if(next.oxygen&&oxygen<next.oxygen)missing.push('oxigénio acima de '+next.oxygen+'%');
  if(next.gate&&!next.gate())missing.push(next.missing||'habitat adequado');
- const dateText=ageMa>next.age?'A janela geológica ainda não chegou; referência ~'+next.age+' Ma.':'Janela geológica ultrapassada; aguarda os pré-requisitos.';
+ $('milestoneStatus').innerHTML='<b>'+next.title+'</b>: '+next.detail+'<br><b>Condições:</b> '+(missing.length?missing.join(' · '):'pré-requisitos biológicos quase satisfeitos')+'.';const dateText=ageMa>next.age?'A janela geológica ainda não chegou; referência ~'+next.age+' Ma.':'Janela geológica ultrapassada; aguarda os pré-requisitos.';
  $('evoSummary').innerHTML='<b>Etapa evolutiva:</b> '+stageNames[stage]+'. <b>Próximo marco:</b> '+next.title+'.<br>'+dateText+'<br><b>Condições por completar:</b> '+(missing.length?missing.join(' · '):'condições biológicas e ecológicas quase satisfeitas')+'.';
  const list=milestones.map((m,i)=>{const done=completed.includes(m.id),isNext=!done&&milestones.find(x=>!completed.includes(x))?.id===m.id;return '<div class="milestone '+(done?'done':isNext?'next':'')+'"><strong>'+(done?'✓ ':isNext?'◉ ':'🔒 ')+m.title+'</strong><small>Referência: ~'+m.age+' Ma · '+(done?'alcançado':isNext?'próximo marco':'aguarda marcos anteriores')+'</small></div>'}).join('');
  $('milestoneList').innerHTML=list;
