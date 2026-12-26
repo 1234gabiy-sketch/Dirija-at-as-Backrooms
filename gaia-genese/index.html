@@ -304,7 +304,7 @@ function drawMicrobe(c,index,cx,cy,form,timestamp,small=false){
  const radius=(shape==='coccus'?16:shape==='spirillum'?12:shape==='filament'?15:shape==='vibrio'?12:14)*(small?0.56:1);
  const wobble=Math.sin(timestamp*.0007+index)*3;
  c.save();c.translate(cx,cy+wobble);c.rotate(Math.sin(index*1.7)*.10);
- const fill=['#b5d79b','#94cda9','#a8d7b8','#d0cb91','#83c5ad'][index%5];
+ const fill='#a4d5ad';
  if((form.capsule||traits.has('capsule'))){
   c.save();c.globalAlpha=.22;c.fillStyle='#b9e8d1';drawCellPath(c,shape,length+13,radius+8);c.fill();c.restore();
  }
@@ -368,7 +368,7 @@ function draw(timestamp=0){
   x.fillStyle=grd;x.fillRect(0,0,w,h);
   if(stage===0&&!completed.includes('eukaryotes')){
    x.save();x.strokeStyle='rgba(180,220,220,.13)';x.lineWidth=2;x.beginPath();x.arc(w/2,h/2,Math.min(w,h)*.43,0,Math.PI*2);x.stroke();x.restore();
-   for(let i=0;i<64;i++){const px=(i*173+31)%w,py=(i*97+21)%h;x.fillStyle='rgba(190,220,210,.10)';x.beginPath();x.arc(px,py,1+(i%2),0,Math.PI*2);x.fill();}
+   for(let i=0;i<32;i++){const px=(i*173+31)%w,py=(i*97+21)%h;x.fillStyle='rgba(190,220,210,.10)';x.beginPath();x.arc(px,py,1+(i%2),0,Math.PI*2);x.fill();}
    const forms=Array.from({length:5},()=>({shape:'bacillus',flagellum:true,pili:true,capsule:true}));
    const positions=[[125,160],[335,315],[545,170],[760,315],[895,160]],count=Math.min(pop,25);
    for(let i=0;i<count;i++){
