@@ -369,7 +369,7 @@ function draw(timestamp=0){
   if(stage===0&&!completed.includes('eukaryotes')){
    x.save();x.strokeStyle='rgba(180,220,220,.13)';x.lineWidth=2;x.beginPath();x.arc(w/2,h/2,Math.min(w,h)*.43,0,Math.PI*2);x.stroke();x.restore();
    for(let i=0;i<32;i++){const px=(i*173+31)%w,py=(i*97+21)%h;x.fillStyle='rgba(190,220,210,.10)';x.beginPath();x.arc(px,py,1+(i%2),0,Math.PI*2);x.fill();}
-   const forms=Array.from({length:5},()=>({shape:'bacillus',flagellum:true,pili:true,capsule:true}));
+   const forms=Array.from({length:5},(_,i)=>({shape:'bacillus',flagellum:i!==3,pili:i!==4,capsule:i%2===0}));
    const positions=[[125,160],[335,315],[545,170],[760,315],[895,160]],count=Math.min(pop,25);
    for(let i=0;i<count;i++){
     const form=forms[i%forms.length],p=i<5?positions[i]:[85+(i%10)*92,110+Math.floor((i-5)/10)*150];
