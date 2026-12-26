@@ -111,7 +111,7 @@ const traitMap={
  'Quimiossíntese melhorada':'chemosynthesis','Fotossíntese anoxigénica':'anoxygenicPhotosynthesis','Fotossíntese oxigénica':'oxygenicPhotosynthesis',
  'Endossimbiose mitocondrial':'endosymbiosis','Citoesqueleto e fagocitose':'cytoskeleton','Matriz extracelular adesiva':'adhesion',
  'Quorum sensing':'signaling','Movimento ciliar direcional':'directionalMovement','Sinalização de desenvolvimento bilateral':'bilateralDevelopment',
- 'Notocorda e fendas faríngeas':'notochord','Membrana mais flexível':'flexibleMembrane','Reparação de ADN':'dnaRepair','Fixação de azoto':'nitrogenFixation',
+ 'Notocorda e fendas faríngeas':'notochord','Membrana mais flexível':'flexibleMembrane','Pili de adesão':'pili','Cápsula mucosa':'capsule','Flagelo mais eficiente':'flagellum','Reparação de ADN':'dnaRepair','Fixação de azoto':'nitrogenFixation',
  'Mandíbula de preensão':'jaws','Ossos mais robustos':'bonySkeleton','Membros lobados':'lobeFins','Pulmão primitivo':'lungs',
  'Barbatanas peitorais largas':'supportingFins','Tolerância à hipóxia':'hypoxiaTolerance','Brânquias mais eficientes':'efficientGills',
  'Pulmões vascularizados':'lungs','Membros robustos':'robustLimbs','Dedos alongados':'digits','Cintura peitoral reforçada':'shoulderGirdle',
@@ -229,7 +229,7 @@ function update(){
  $('healthBar').style.width=agent.health+'%';$('healthLabel').textContent='Saúde '+Math.round(agent.health)+'%';$('ageLabel').textContent='Idade '+agent.age.toFixed(1);
  $('ecology').innerHTML='Alimento disponível: '+Math.round(food)+'%<div class="bar"><i style="width:'+food+'%"></i></div>Pressão de predação: '+predators+' · Oxigénio: '+oxygen.toFixed(2)+'%<p>Pressão de doença: '+Math.round(disease)+'%<div class="bar"><i style="width:'+disease+'%;background:#df8b80"></i></div></p><p>'+ecologyText()+'</p><p>Adaptações estabelecidas: '+traits.size+' · Mutação seguinte: aleatória (sem escolha).</p>';
  if(stage===0){
-   $('microInfo').innerHTML='<strong>Microscópio virtual:</strong> cinco células procariotas-modelo. Parede celular, membrana plasmática, citoplasma, nucleoide (ADN sem núcleo membranar) e ribossomas. Algumas formas apresentam cápsula, pili ou flagelo.<br><strong>Escala didática:</strong> aproximadamente 0,9–3,8 µm. As formas são referências morfológicas atuais, não uma reconstrução exata dos micróbios fósseis do Arcaico.';
+   $('microInfo').innerHTML='<strong>Microscópio virtual:</strong> cinco células procariotas-modelo. Membrana plasmática, citoplasma, ADN no nucleoide e ribossomas. A parede bacteriana costuma conter peptidoglicano; Archaea não têm peptidoglicano e possuem lípidos de membrana quimicamente diferentes. Cápsula, pili e flagelos só aparecem em algumas células.<br><strong>Escala didática:</strong> aproximadamente 0,9–3,8 µm. As formas são referências morfológicas atuais, não uma reconstrução exata dos micróbios fósseis do Arcaico.';
  }else{
    $('microInfo').innerHTML=stage===1?'<strong>Escala:</strong> organismos aquáticos maiores. A transição para esta vista só ocorreu depois dos pré-requisitos evolutivos.':stage===2?'<strong>Escala:</strong> tetrápodes de águas rasas e margens húmidas.':'<strong>Escala:</strong> vertebrados terrestres e os seus habitats.';
  }
@@ -300,12 +300,12 @@ function drawCellPath(c,shape,length,radius){
 }
 function drawMicrobe(c,index,cx,cy,form,timestamp,small=false){
  const shape=form.shape;
- const length=(shape==='coccus'?48:shape==='spirillum'?108:shape==='filament'?128:78)*(small?0.56:1)*(0.92+(index%3)*0.06);
- const radius=(shape==='coccus'?24:shape==='spirillum'?12:shape==='filament'?15:18)*(small?0.56:1);
+ const length=(shape==='coccus'?32:shape==='spirillum'?108:shape==='filament'?137:shape==='vibrio'?58:65)*(small?0.56:1)*(0.92+(index%3)*0.06);
+ const radius=(shape==='coccus'?16:shape==='spirillum'?12:shape==='filament'?15:shape==='vibrio'?12:14)*(small?0.56:1);
  const wobble=Math.sin(timestamp*.0007+index)*3;
  c.save();c.translate(cx,cy+wobble);c.rotate(Math.sin(index*1.7)*.10);
  const fill=['#b5d79b','#94cda9','#a8d7b8','#d0cb91','#83c5ad'][index%5];
- if(form.capsule){
+ if((form.capsule||traits.has('capsule'))){
   c.save();c.globalAlpha=.22;c.fillStyle='#b9e8d1';drawCellPath(c,shape,length+13,radius+8);c.fill();c.restore();
  }
  if(shape==='spirillum'){
@@ -335,7 +335,7 @@ function drawMicrobe(c,index,cx,cy,form,timestamp,small=false){
  c.fillStyle='#e7c77f';c.beginPath();c.arc(length*.20,radius*.34,3,0,Math.PI*2);c.fill();
  if(index%2===0){c.strokeStyle='#675e83';c.lineWidth=1.5;c.beginPath();c.ellipse(-length*.22,radius*.35,4,2.4,.4,0,Math.PI*2);c.stroke();}
  // Pili / fímbrias: estruturas de adesão apenas em algumas células.
- if(form.pili){
+ if(form.pili||traits.has('pili')){
   c.strokeStyle='#d5e9c3';c.lineWidth=1;
   for(let k=0;k<8;k++){
    const side=k*Math.PI/4,sx=Math.cos(side)*length*.33,sy=Math.sin(side)*radius*.78;
@@ -343,7 +343,7 @@ function drawMicrobe(c,index,cx,cy,form,timestamp,small=false){
   }
  }
  // Flagelo: filamento comprido; não existe em todas as procariotas.
- if(form.flagellum){
+ if(form.flagellum||traits.has('flagellum')){
   c.strokeStyle='#e5e9bc';c.lineWidth=1.8;c.beginPath();c.moveTo(length*.43,0);
   c.quadraticCurveTo(length*.62,-radius*1.35,length*.75,radius*.45);
   c.quadraticCurveTo(length*.93,radius*1.55,length*1.12,-radius*.28);c.stroke();
@@ -386,7 +386,7 @@ function draw(timestamp=0){
      x.fillText(form.shape.toUpperCase()+' · '+sizeLabel+' µm',p[0],p[1]+54);
     }
    }
-   x.fillStyle='#e4f2dc';x.fillRect(34,h-45,34,3);x.font='12px system-ui';x.textAlign='left';x.fillText('1 µm',75,h-40);
+   x.fillStyle='#e4f2dc';x.fillRect(34,h-45,36,3);x.font='12px system-ui';x.textAlign='left';x.fillText('1 µm',78,h-40);
    x.fillText('CAMPO MICROSCÓPICO · PROCARIOTAS',34,30);
   }else{
    if(stage===0){
