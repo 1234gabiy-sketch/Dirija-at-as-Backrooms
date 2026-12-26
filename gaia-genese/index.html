@@ -229,7 +229,7 @@ function update(){
  $('healthBar').style.width=agent.health+'%';$('healthLabel').textContent='Saúde '+Math.round(agent.health)+'%';$('ageLabel').textContent='Idade '+agent.age.toFixed(1);
  $('ecology').innerHTML='Alimento disponível: '+Math.round(food)+'%<div class="bar"><i style="width:'+food+'%"></i></div>Pressão de predação: '+predators+' · Oxigénio: '+oxygen.toFixed(2)+'%<p>Pressão de doença: '+Math.round(disease)+'%<div class="bar"><i style="width:'+disease+'%;background:#df8b80"></i></div></p><p>'+ecologyText()+'</p><p>Adaptações estabelecidas: '+traits.size+' · Mutação seguinte: aleatória (sem escolha).</p>';
  if(stage===0){
-   $('microInfo').innerHTML='<strong>Microscópio virtual:</strong> cinco células procariotas-modelo. Membrana plasmática, citoplasma, ADN no nucleoide (sem núcleo membranar) e ribossomas. Nas bactérias, os ribossomas são 70S e a parede contém peptidoglicano; Archaea não têm peptidoglicano e possuem lípidos de membrana ligados por éter. Cápsula, pili e flagelos só aparecem em algumas células.<br><strong>Escala didática:</strong> aproximadamente 0,9–3,8 µm. As formas são referências morfológicas atuais, não uma reconstrução exata dos micróbios fósseis do Arcaico.';
+   $('microInfo').innerHTML='<strong>Microscópio virtual:</strong> cinco células do mesmo morfotipo bacilar procariota. Membrana plasmática, citoplasma, ADN no nucleoide (sem núcleo membranar) e ribossomas. Nas bactérias, os ribossomas são 70S e a parede contém peptidoglicano; Archaea não têm peptidoglicano e possuem lípidos de membrana ligados por éter. Cápsula, pili e flagelos só aparecem em algumas células.<br><strong>Escala didática:</strong> aproximadamente 1,8 µm por célula. É uma analogia visual baseada em bactérias atuais, não uma reconstrução exata dos micróbios fósseis do Arcaico.';
  }else{
    $('microInfo').innerHTML=stage===1?'<strong>Escala:</strong> organismos aquáticos maiores. A transição para esta vista só ocorreu depois dos pré-requisitos evolutivos.':stage===2?'<strong>Escala:</strong> tetrápodes de águas rasas e margens húmidas.':'<strong>Escala:</strong> vertebrados terrestres e os seus habitats.';
  }
@@ -369,21 +369,14 @@ function draw(timestamp=0){
   if(stage===0&&!completed.includes('eukaryotes')){
    x.save();x.strokeStyle='rgba(180,220,220,.13)';x.lineWidth=2;x.beginPath();x.arc(w/2,h/2,Math.min(w,h)*.43,0,Math.PI*2);x.stroke();x.restore();
    for(let i=0;i<64;i++){const px=(i*173+31)%w,py=(i*97+21)%h;x.fillStyle='rgba(190,220,210,.10)';x.beginPath();x.arc(px,py,1+(i%2),0,Math.PI*2);x.fill();}
-   const forms=[
-    {shape:'coccus',flagellum:false,pili:true,capsule:true},
-    {shape:'bacillus',flagellum:true,pili:true,capsule:false},
-    {shape:'vibrio',flagellum:true,pili:false,capsule:true},
-    {shape:'spirillum',flagellum:false,pili:true,capsule:false},
-    {shape:'filament',flagellum:false,pili:true,capsule:false}
-   ];
+   const forms=Array.from({length:5},()=>({shape:'bacillus',flagellum:true,pili:true,capsule:true}));
    const positions=[[125,160],[335,315],[545,170],[760,315],[895,160]],count=Math.min(pop,25);
    for(let i=0;i<count;i++){
     const form=forms[i%forms.length],p=i<5?positions[i]:[85+(i%10)*92,110+Math.floor((i-5)/10)*150];
     drawMicrobe(x,i,p[0],p[1],form,timestamp,i>=5);
     if(i<5){
      x.fillStyle='#d9eee8';x.font='13px system-ui';x.textAlign='center';
-     const sizeLabel=['0,9','1,8','1,6','3,0','3,8'][i];
-     x.fillText(form.shape.toUpperCase()+' · '+sizeLabel+' µm',p[0],p[1]+54);
+     x.fillText('BACILO · ~1,8 µm',p[0],p[1]+54);
     }
    }
    x.fillStyle='#e4f2dc';x.fillRect(34,h-45,36,3);x.font='12px system-ui';x.textAlign='left';x.fillText('1 µm',78,h-40);
