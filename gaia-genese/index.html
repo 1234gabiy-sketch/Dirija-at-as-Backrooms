@@ -23,7 +23,7 @@
 .mutcard p strong{color:var(--mint)}
 @media(max-width:600px){.evo-path{grid-template-columns:repeat(2,minmax(0,1fr))}.evolution-milestones{grid-template-columns:1fr}}
 </style></head><body><div class="app">
-<header class="top"><div><div class="logo">✳ GAIA</div><div class="tag">EVOLUÇÃO VIVA · SIMULADOR ECOLÓGICO</div></div><span class="pill">Terra simulada · 3,8 mil milhões de anos</span><div class="spacer"></div><span class="pill" id="status">Ecossistema estável</span></header>
+<header class="top"><div><div class="logo">✳ GAIA</div><div class="tag">EVOLUÇÃO VIVA · SIMULADOR ECOLÓGICO</div></div><span class="pill">Vida simulada · arranque há ~3,5 mil milhões de anos</span><div class="spacer"></div><span class="pill" id="status">Ecossistema estável</span></header>
 <div class="layout"><main>
 <section class="panel"><div class="worldhead"><h2 id="stageTitle">Mundo microscópico</h2><span class="pill" id="epoch">Éon Arcaico</span><div class="spacer"></div><select class="mapselect" id="mapSelect" aria-label="Mudar de mapa"></select></div>
 <div class="scene"><canvas id="world" width="1000" height="520"></canvas><div class="overlay" id="viewLabel">VISTA MICROSCÓPICA · 4000×</div></div>
@@ -219,7 +219,7 @@ function ecologyText(){
  if(oxygen<.4&&stage<2)stresses.push('oxigénio ambiental reduzido');
  if(env.seasonalDry)stresses.push('alternância sazonal entre água e seca');
  if(env.lowO2)stresses.push('água pobre em oxigénio');
- return base+'<p><b>Pressões atuais:</b> '+(stresses.length?stresses.join(' · '):'condições relativamente estáveis')+'.</p>';
+ const landContext=landPlantsEstablished?'Plantas terrestres primitivas já colonizam margens; '+(landArthropodsEstablished?'artrópodes terrestres também exploram detritos e pequenos recursos.':'a fauna terrestre ainda é limitada.'):'A colonização vegetal da terra firme ainda não se estabeleceu nesta simulação.';return base+'<p><b>História do habitat:</b> '+landContext+'</p><p><b>Pressões atuais:</b> '+(stresses.length?stresses.join(' · '):'condições relativamente estáveis')+'.</p>';
 }
 function update(){
  $('population').textContent=pop.toLocaleString('pt-PT');$('popLabel').textContent='População: '+pop.toLocaleString('pt-PT');
@@ -229,6 +229,7 @@ function update(){
  $('healthBar').style.width=agent.health+'%';$('healthLabel').textContent='Saúde '+Math.round(agent.health)+'%';$('ageLabel').textContent='Idade '+agent.age.toFixed(1);
  $('ecology').innerHTML='Alimento disponível: '+Math.round(food)+'%<div class="bar"><i style="width:'+food+'%"></i></div>Pressão de predação: '+predators+' · Oxigénio: '+oxygen.toFixed(2)+'%<p>Pressão de doença: '+Math.round(disease)+'%<div class="bar"><i style="width:'+disease+'%;background:#df8b80"></i></div></p><p>'+ecologyText()+'</p><p>Adaptações estabelecidas: '+traits.size+' · Mutação seguinte: aleatória (sem escolha).</p>';
  $('agentThought').textContent=stage===0?'A explorar fontes de energia e a responder a gradientes químicos, luz e disponibilidade de nutrientes.':stage===1?'A procurar alimento, evitar predadores e adaptar-se à salinidade e ao oxigénio da água.':stage===2?'A explorar margens húmidas; respirar ar e água e suportar o corpo são desafios distintos.':'A procurar alimento, abrigo e parceiros num ambiente onde a conservação de água é vital.';
+ if(stage===0){const microView=!completed.includes('eukaryotes')?'VISTA MICROSCÓPICA · CÉLULAS':!completed.includes('multicellularity')?'EUCARIOTAS · 1000×':!completed.includes('animals')?'COLÓNIAS CELULARES · 300×':!completed.includes('bilateria')?'ANIMAIS PRIMITIVOS · 20×':!completed.includes('chordates')?'BILATERIANOS MARINHOS · 5×':'CORDADOS PRIMITIVOS · 2×';$('viewLabel').textContent=microView;}else{$('viewLabel').textContent=stages[stage].view;}
  $('status').textContent=paused?'Simulação pausada':stageNames[stage]+' · '+fmtAge(ageMa);
  $('tree').innerHTML=lineages.slice(-18).map((n,i)=>'<div>↳ '+n+(i===0?' · ramo ancestral':' · ramo '+(lineages.length-18+i+1))+'</div>').join('');
  renderProgress();
@@ -237,7 +238,7 @@ function simulateTick(){
  if(paused)return;
  for(let z=0;z<speed;z++){
    const dt=rand(2.2,5.2);
-   ageMa=Math.max(0,ageMa-dt);time+=dt;stageTime+=dt;
+   ageMa=Math.max(0,ageMa-dt);time+=dt;stageTime+=dt;if(!landPlantsEstablished&&ageMa<=470){landPlantsEstablished=true;lineages.push('Plantas terrestres primitivas');diversity++;log('<strong>MARCO ECOLÓGICO:</strong> plantas primitivas colonizam a terra firme; a transformação dos solos cria novos habitats, antes da conquista terrestre pelos vertebrados.');}if(!landArthropodsEstablished&&ageMa<=430){landArthropodsEstablished=true;lineages.push('Artrópodes terrestres');diversity++;log('<strong>MARCO ECOLÓGICO:</strong> artrópodes terrestres diversificam-se em ambientes de margem e solo, criando novas presas e relações ecológicas.');}
    const env=currentEnv();
    if(traits.has('oxygenicPhotosynthesis'))oxygen=Math.min(21,oxygen+dt*(env.sun?.00125:.00022));
    const productivity=(traits.has('oxygenicPhotosynthesis')&&env.sun?1.4:traits.has('chemosynthesis')&&env.chemical?1.1:.7);
@@ -287,7 +288,19 @@ function draw(){
  for(let i=0;i<count;i++){
    const px=(i*137+Math.sin(i*8+time*.02)*35+500)%w,py=(i*71+Math.cos(i*3+time*.025)*25+250)%h,r=stage===0?3+(i%5):7+(i%8);
    x.save();x.translate(px,py);x.rotate(Math.sin(i+time*.02)*.4);x.fillStyle=i===0?'#f2d17e':['#7de0ba','#75b7d2','#e1a77b','#a8d87d'][i%4];
-   if(stage===0){x.beginPath();x.ellipse(0,0,r*1.6,r,0,0,Math.PI*2);x.fill();x.strokeStyle='#d5fff0';x.beginPath();x.moveTo(-r*2,0);x.quadraticCurveTo(-r*3,Math.sin(time+i)*8,-r*4,0);x.stroke();}
+   if(stage===0){
+     if(completed.includes('chordates')){
+       const q=r*2.7;x.beginPath();x.ellipse(0,0,q*1.6,q*.42,0,0,Math.PI*2);x.fill();x.strokeStyle='#e7f7d1';x.lineWidth=2;x.beginPath();x.moveTo(-q,0);x.lineTo(q*1.25,0);x.stroke();for(let g=0;g<4;g++){x.beginPath();x.moveTo(q*.35+g*2, -q*.25);x.lineTo(q*.35+g*2,q*.25);x.stroke();}
+     }else if(completed.includes('animals')){
+       const q=r*2.5;x.beginPath();x.ellipse(0,0,q*1.35,q*.55,0,0,Math.PI*2);x.fill();x.strokeStyle='#d5fff0';x.lineWidth=1.5;for(let s=-2;s<=2;s++){x.beginPath();x.moveTo(s*q*.35,-q*.4);x.lineTo(s*q*.35,q*.4);x.stroke();}x.fillStyle='#061820';x.beginPath();x.arc(q*.8,-q*.12,2.2,0,7);x.fill();
+     }else if(completed.includes('multicellularity')){
+       const q=r*.75;for(let k=0;k<7;k++){const ang=k*Math.PI*2/7;x.beginPath();x.arc(Math.cos(ang)*q*1.6,Math.sin(ang)*q*1.6,q,0,7);x.fill();}x.beginPath();x.arc(0,0,q,0,7);x.fill();
+     }else if(completed.includes('eukaryotes')){
+       const q=r*1.8;x.beginPath();x.arc(0,0,q,0,7);x.fill();x.fillStyle='#f0ca91';x.beginPath();x.arc(q*.15,-q*.1,q*.35,0,7);x.fill();x.strokeStyle='#d5fff0';x.beginPath();x.arc(0,0,q*1.3,0,7);x.stroke();
+     }else{
+       x.beginPath();x.ellipse(0,0,r*1.6,r,0,0,Math.PI*2);x.fill();x.strokeStyle='#d5fff0';x.beginPath();x.moveTo(-r*2,0);x.quadraticCurveTo(-r*3,Math.sin(time+i)*8,-r*4,0);x.stroke();
+     }
+   }
    else if(stage===1){x.beginPath();x.ellipse(0,0,r*1.4,r*.75,0,0,7);x.fill();x.beginPath();x.moveTo(-r,0);x.lineTo(-r*2,-r);x.lineTo(-r*2,r);x.fill();if(traits.has('jaws')){x.strokeStyle='#f6d7a3';x.beginPath();x.moveTo(r*.7,0);x.lineTo(r*1.1,2);x.stroke();}}
    else if(stage===2){x.beginPath();x.ellipse(0,0,r*1.2,r*.65,0,0,7);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=5;for(let a of [-1,1]){x.beginPath();x.moveTo(a*r*.5,r*.4);x.lineTo(a*r,r*1.4);x.stroke();}}
    else{x.beginPath();x.ellipse(0,0,r*1.2,r*.7,0,0,7);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=5;for(let a of [-1,1]){x.beginPath();x.moveTo(a*r*.4,r*.4);x.lineTo(a*r*.7,r*1.5);x.stroke();}if(traits.has('keratinizedSkin')){x.fillStyle='rgba(230,220,180,.5)';x.beginPath();x.arc(r*.3,-r*.2,2,0,7);x.fill();}}
