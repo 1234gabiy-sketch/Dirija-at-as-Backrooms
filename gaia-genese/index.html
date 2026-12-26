@@ -119,7 +119,6 @@ const traitMap={
  'Fecundação interna':'internalFertilization','Rins poupadores de água':'waterSavingKidneys','Pele mais queratinizada':'keratinizedSkin',
  'Pele húmida permeável':'skinGasExchange','Respiração bucofaríngea':'buccalPumping'
 };
-const $=id=>document.getElementById(id);
 const rand=(a,b)=>Math.random()*(b-a)+a, pick=a=>a[Math.floor(Math.random()*a.length)];
 function log(msg){history.unshift('<div>⏱ '+msg+'</div>');history=history.slice(0,36);$('log').innerHTML=history.join('')}
 function fmtAge(v){return Math.max(0,Math.round(v)).toLocaleString('pt-PT')+' Ma';}
