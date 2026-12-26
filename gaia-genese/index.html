@@ -2,23 +2,57 @@
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061820"><title>GAIA — Evolução Viva</title>
 <style>
 :root{color-scheme:dark;--bg:#061820;--panel:#102832;--line:#28505a;--mint:#83e5bd;--muted:#a9c5c6;--gold:#e9c779;--red:#ed8e83}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174b50,var(--bg) 60%);color:#e6f4ee;font:14px/1.5 system-ui,Segoe UI,sans-serif}button,select{font:inherit}button{background:#173c42;color:#eafff5;border:1px solid #47716d;border-radius:10px;padding:10px 13px;cursor:pointer}button:hover{border-color:var(--mint);background:#20504e}button:disabled{opacity:.35;cursor:not-allowed}.app{max-width:1450px;margin:auto;padding:18px}.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--mint)}.tag{color:var(--muted);font-size:12px}.spacer{flex:1}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.85fr);gap:14px;margin-top:14px}.panel{background:linear-gradient(145deg,#102b34f2,#0b222bf2);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.worldhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.worldhead h2{margin:0;font-size:17px}.scene{height:390px;border-radius:13px;overflow:hidden;position:relative;background:#0a3440;border:1px solid #31565d}.scene canvas{width:100%;height:100%;display:block}.overlay{position:absolute;left:12px;top:10px;background:#04181dcc;padding:7px 10px;border-radius:9px;font-size:12px}.scenefoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:#2b6559;border-color:var(--mint);color:white}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.stat{background:#0a2028;border:1px solid #23454d;border-radius:11px;padding:9px}.stat b{display:block;color:var(--mint);font-size:19px}.stat small{color:var(--muted)}h3{margin:0 0 9px;font-size:15px}.side{display:grid;gap:12px;align-content:start}.mutbtn{width:100%;background:#28604f;border-color:#72cda6;font-weight:750;margin:7px 0}.mutcard{padding:10px;border:1px solid #34545a;border-radius:10px;margin-top:8px;background:#0a2028}.mutcard b{color:var(--gold)}.mutcard p{margin:5px 0 0;color:var(--muted);font-size:12px}.log{max-height:190px;overflow:auto;font-size:12px;color:var(--muted)}.log div{padding:6px 0;border-bottom:1px solid #1e3c44}.log strong{color:#dff7e9}.bar{height:7px;background:#193941;border-radius:10px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4aab86,#a6df9e)}.ai{border-color:#548b77;background:linear-gradient(145deg,#123b37,#0b242b)}.ai h3{color:var(--mint)}.science{color:var(--muted);font-size:12px}.science a{color:var(--mint)}.footer{margin-top:15px;color:#88a6a8;font-size:11px}.notice{color:var(--gold);font-size:12px}.mapselect{max-width:190px;background:#102d34;color:white;border:1px solid #42666b;border-radius:9px;padding:8px}.dead{color:var(--red)}@media(max-width:850px){.layout{grid-template-columns:1fr}.scene{height:310px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.app{padding:10px}.scene{height:270px}.panel{padding:11px}}
+
+.evo-summary{margin:9px 0;padding:10px 12px;border:1px solid #47716d;border-radius:10px;background:#0a252b;color:#d9eee8;font-size:12px}
+.evo-summary b{color:var(--mint)}
+.evo-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0 2px}
+.evo-stage{border:1px solid #294c54;border-radius:9px;padding:8px;background:#0a2028;color:#8da9aa;font-size:11px;min-width:0}
+.evo-stage strong{display:block;color:#aac6c4;font-size:12px;margin-bottom:3px}
+.evo-stage.current{border-color:var(--mint);background:#123a37;color:#dff8ef}
+.evo-stage.current strong{color:var(--mint)}
+.evo-stage.done{border-color:#54836b;color:#a6d9bb}
+.evo-stage.done strong{color:#a6d9bb}
+.evolution-milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.milestone{padding:9px;border:1px solid #294950;border-radius:9px;background:#0a2028;font-size:11px;color:#90aaad}
+.milestone strong{display:block;color:#dcefe9;font-size:12px}
+.milestone.done{border-color:#47765f;background:#102e2a}
+.milestone.done strong{color:#9fe0bb}
+.milestone.next{border-color:#c3a45c;background:#302a1a}
+.milestone.next strong{color:#efd18a}
+.milestone small{display:block;color:#8faeae;margin-top:4px}
+.mutcard p strong{color:var(--mint)}
+@media(max-width:600px){.evo-path{grid-template-columns:repeat(2,minmax(0,1fr))}.evolution-milestones{grid-template-columns:1fr}}
 </style></head><body><div class="app">
 <header class="top"><div><div class="logo">✳ GAIA</div><div class="tag">EVOLUÇÃO VIVA · SIMULADOR ECOLÓGICO</div></div><span class="pill">Terra simulada · 3,8 mil milhões de anos</span><div class="spacer"></div><span class="pill" id="status">Ecossistema estável</span></header>
 <div class="layout"><main>
 <section class="panel"><div class="worldhead"><h2 id="stageTitle">Mundo microscópico</h2><span class="pill" id="epoch">Éon Arcaico</span><div class="spacer"></div><select class="mapselect" id="mapSelect" aria-label="Mudar de mapa"></select></div>
 <div class="scene"><canvas id="world" width="1000" height="520"></canvas><div class="overlay" id="viewLabel">VISTA MICROSCÓPICA · 4000×</div></div>
 <div class="scenefoot"><span id="mapDescription">Fontes hidrotermais — energia química e minerais</span><span id="popLabel">População: 42</span></div>
-<div class="tabs" id="stageTabs"><button data-stage="0" class="active">Microscópico</button><button data-stage="1">Aquático</button><button data-stage="2">Anfíbio</button><button data-stage="3">Terrestre</button></div>
-<div class="stats"><div class="stat"><small>População</small><b id="population">42</b></div><div class="stat"><small>Biodiversidade</small><b id="diversity">3</b></div><div class="stat"><small>Oxigénio</small><b id="oxygen">2%</b></div><div class="stat"><small>Tempo evolutivo</small><b id="time">0 Ma</b></div></div>
+<div class="evo-summary" id="evoSummary"><b>Etapa evolutiva:</b> comunidade microbiana ancestral. As fases seguintes estão bloqueadas até surgirem as adaptações necessárias.</div><div class="evo-path" id="evolutionPath" aria-live="polite"></div>
+<div class="stats"><div class="stat"><small>População</small><b id="population">42</b></div><div class="stat"><small>Biodiversidade</small><b id="diversity">3</b></div><div class="stat"><small>Oxigénio</small><b id="oxygen">2%</b></div><div class="stat"><small>Idade geológica (Ma)</small><b id="time">0 Ma</b></div></div>
 <div class="scenefoot"><span>Simulação acelerada — não representa uma cronologia literal.</span><span id="speciesCount">3 linhagens</span></div></section>
+<section class="panel"><h3>Marcos da evolução</h3><div id="milestoneStatus" class="science">A acompanhar a próxima transição biológica…</div><div class="evolution-milestones" id="milestoneList"></div></section>
 <section class="panel"><h3>Árvore da vida</h3><div id="tree" class="log"></div></section>
 </main><aside class="side">
 <section class="panel ai"><h3>◉ GAIA — organismo acompanhado</h3><div id="agentName"><b>Indivíduo #001</b></div><div class="tag" id="agentSpecies">Linhagem: ancestral unicelular</div><p id="agentThought">A analisar gradientes químicos e disponibilidade de nutrientes…</p><div class="bar"><i id="healthBar" style="width:82%"></i></div><div class="scenefoot"><span id="healthLabel">Saúde 82%</span><span id="ageLabel">Idade 0,4</span></div><div class="notice" id="transferNotice">A IA acompanha um indivíduo vivo.</div></section>
-<section class="panel"><h3>Intervenção evolutiva</h3><p class="science">Não escolhes a mutação. Cada clique gera uma alteração aleatória adequada à fase evolutiva. O efeito pode ajudar, não fazer diferença ou prejudicar.</p><button class="mutbtn" id="mutate">✦ GERAR MUTAÇÃO ALEATÓRIA</button><div class="scenefoot"><span id="mutationCount">0 mutações geradas</span><span>30 possibilidades por fase</span></div><div id="lastMutation" class="mutcard"><b>Aguardando primeira mutação</b><p>Observa a população antes de intervir.</p></div></section>
+<section class="panel"><h3>Intervenção evolutiva</h3><p class="science">Não escolhes a mutação. Cada clique gera uma mutação aleatória entre 30 possibilidades desta fase. As adaptações só se estabelecem se forem compatíveis com o ambiente; a evolução também depende do tempo geológico e das restantes condições.</p><button class="mutbtn" id="mutate">✦ GERAR MUTAÇÃO ALEATÓRIA</button><div class="scenefoot"><span id="mutationCount">0 mutações geradas</span><span>30 mutações possíveis por fase · ordem aleatória</span></div><div id="lastMutation" class="mutcard"><b>Aguardando primeira mutação</b><p>Observa a população antes de intervir.</p></div></section>
 <section class="panel"><h3>Ecologia em tempo real</h3><div id="ecology" class="science">A calcular relações ecológicas…</div></section>
 <section class="panel"><h3>Diário de campo</h3><div class="log" id="log"></div></section>
 <section class="panel"><h3>Controlos</h3><div class="tabs"><button id="pause">Ⅱ Pausar</button><button id="speed">Velocidade ×1</button><button id="predator">Introduzir predador</button><button id="food">Pulso nutritivo</button><button id="outbreak">Simular surto</button><button id="fusion">Fusão simbiótica</button><button id="reset">Reiniciar mundo</button></div></section>
-<section class="panel"><h3>Ciência por detrás da simulação</h3><div class="science">Os mecanismos são simplificações inspiradas em microbiologia, ecologia, paleontologia e geologia. A transição entre fases é uma possibilidade de jogo, não uma sequência inevitável na evolução real.<p><a href="https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/microbial-life/" target="_blank" rel="noopener">WHOI — vida microbiana marinha</a></p><p><a href="https://openstax.org/books/biology-2e/pages/22-1-prokaryotic-diversity" target="_blank" rel="noopener">OpenStax — diversidade procariótica e tapetes microbianos</a></p><p><a href="https://www.usgs.gov/publications/hydrothermal-vents-and-methane-seeps-rethinking-sphere-influence" target="_blank" rel="noopener">USGS — fontes hidrotermais e geologia do fundo oceânico</a></p><p><a href="https://www.ncbi.nlm.nih.gov/books/NBK560480/" target="_blank" rel="noopener">NCBI — evolução microbiana e transferência genética</a></p><p><a href="https://www.nps.gov/subjects/fossils/vertebrate-fossils.htm" target="_blank" rel="noopener">National Park Service — fósseis de tetrápodes</a></p></div></section>
+<section class="panel"><h3>Ciência por detrás da simulação</h3><div class="science">A simulação é uma abstração educativa: as mutações são aleatórias e as transições são condicionadas por adaptações e ambiente, não uma reprodução literal de toda a história da vida.
+<p><a href="https://www.ncbi.nlm.nih.gov/books/NBK621464/" target="_blank" rel="noopener">NCBI — registo da vida microbiana antiga e estromatólitos (~3,5 Ga)</a></p>
+<p><a href="https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/microbial-life/" target="_blank" rel="noopener">WHOI — micróbios marinhos, ciclos de nutrientes e simbioses</a></p>
+<p><a href="https://www.nature.com/articles/s41559-018-0644-x" target="_blank" rel="noopener">Nature Ecology &amp; Evolution — evolução inicial e origem dos eucariotas</a></p>
+<p><a href="https://openstax.org/books/biology/pages/22-1-prokaryotic-diversity" target="_blank" rel="noopener">OpenStax — diversidade procariótica e tapetes microbianos</a></p>
+<p><a href="https://www.cambridge.org/core/books/abs/evolution-and-development-of-fishes/evolution-of-fishes-through-geological-time/8985CFA1DBBB18240302344AB74C611D" target="_blank" rel="noopener">Cambridge University Press — evolução dos peixes ao longo do tempo geológico</a></p>
+<p><a href="https://www.nature.com/articles/s41586-022-05136-8" target="_blank" rel="noopener">Nature — primeiros vertebrados com mandíbulas bem preservados</a></p>
+<p><a href="https://www.nature.com/articles/nature04639" target="_blank" rel="noopener">Nature — *Tiktaalik* e a transição entre barbatanas e membros</a></p>
+<p><a href="https://www.annualreviews.org/content/journals/10.1146/annurev.earth.36.031207.124146" target="_blank" rel="noopener">Annual Review — evolução das barbatanas para membros</a></p>
+<p><a href="https://www.journals.uchicago.edu/doi/10.1086/425183" target="_blank" rel="noopener">Journal of Paleontology — transição entre peixes e tetrápodes</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938/" target="_blank" rel="noopener">PNAS — cronologia da evolução das plantas terrestres</a></p>
+<p><a href="https://onlinelibrary.wiley.com/doi/10.1002/9780470015902.a0029314" target="_blank" rel="noopener">Encyclopedia of Life Sciences — colonização do meio terrestre</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7017442/" target="_blank" rel="noopener">Royal Society — desafios fisiológicos da vida em terra</a></p>
+</div></section>
 </aside></div><div class="footer">GAIA é uma experiência educativa ficcional. A IA ecológica é autónoma dentro do modelo local; não é uma IA biológica real nem prevê a evolução verdadeira.</div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -30,35 +64,243 @@ const stages=[
 ];
 const mutations=[
 [
-['Membrana mais flexível','Aumenta tolerância a mudanças de temperatura.',1],['Parede celular reforçada','Proteção contra stress osmótico.',1],['Flagelo mais eficiente','Melhora deslocação em fluidos.',1],['Pili de adesão','Facilita fixação a superfícies.',1],['Cápsula mucosa','Retém água e dificulta a predação.',1],['Bomba de protões','Ajusta o equilíbrio interno.',1],['Enzima para enxofre','Aproveita compostos reduzidos de enxofre.',1],['Oxidação de ferro','Obtém energia de reações com ferro.',1],['Quimiossíntese melhorada','Aproveita gradientes químicos locais.',1],['Pigmento fotoprotetor','Reduz danos causados por radiação.',1],['Fotossíntese anoxigénica','Usa luz sem libertar oxigénio.',1],['Fixação de azoto','Converte azoto atmosférico em formas utilizáveis.',1],['Tolerância à salinidade','Suporta água mais salgada.',1],['Proteínas de choque térmico','Ajuda a sobreviver a calor.',1],['Proteínas anticongelantes','Reduz danos em frio intenso.',1],['Reparação de ADN','Corrige parte dos danos genéticos.',1],['Endósporo resistente','Sobrevive a períodos desfavoráveis.',1],['Biofilme mais espesso','Cria uma comunidade aderente protetora.',1],['Quorum sensing','Coordena comportamentos com a densidade.',1],['Enzimas digestivas externas','Decompõe matéria orgânica no exterior.',1],['Captação de fosfato','Melhora aquisição de fósforo.',1],['Captação de ferro','Aumenta acesso a ferro dissolvido.',1],['Metabolismo de metano','Usa ou produz metano conforme a via.',1],['Respiração com nitrato','Permite metabolismo em pouco oxigénio.',1],['Resistência a acidez','Mantém o pH interno em água ácida.',1],['Divisão celular acelerada','Reprodução mais rápida, maior custo energético.',1],['Transferência genética','Pode adquirir genes de outros micróbios.',1],['Simbiose metabólica','Troca nutrientes com outra linhagem.',1],['Adesão a minerais','Coloniza superfícies rochosas.',1],['Enzima defeituosa','Uma mutação prejudicial reduz o metabolismo.',-1]
+['Membrana mais flexível','Aumenta tolerância a mudanças de temperatura.',1],['Parede celular reforçada','Proteção contra stress osmótico.',1],['Flagelo mais eficiente','Melhora deslocação em fluidos.',1],['Pili de adesão','Facilita fixação a superfícies.',1],['Cápsula mucosa','Retém água e dificulta a predação.',1],['Bomba de protões','Ajusta o equilíbrio interno.',1],['Enzima para enxofre','Aproveita compostos reduzidos de enxofre.',1],['Oxidação de ferro','Obtém energia de reações com ferro.',1],['Quimiossíntese melhorada','Aproveita gradientes químicos locais.',1],['Fotossíntese oxigénica','Usa água como dador de eletrões e liberta oxigénio; exige um habitat iluminado.',1],['Fotossíntese anoxigénica','Usa luz sem libertar oxigénio.',1],['Fixação de azoto','Converte azoto atmosférico em formas utilizáveis.',1],['Tolerância à salinidade','Suporta água mais salgada.',1],['Proteínas de choque térmico','Ajuda a sobreviver a calor.',1],['Proteínas anticongelantes','Reduz danos em frio intenso.',1],['Reparação de ADN','Corrige parte dos danos genéticos.',1],['Endósporo resistente','Sobrevive a períodos desfavoráveis.',1],['Biofilme mais espesso','Cria uma comunidade aderente protetora.',1],['Quorum sensing','Coordena comportamentos com a densidade.',1],['Movimento ciliar direcional','Batimento coordenado desloca a célula e partículas alimentares.',1],['Matriz extracelular adesiva','Proteínas de adesão mantêm células próximas e favorecem colónias estáveis.',1],['Notocorda e fendas faríngeas','Carateres de um antepassado cordado: eixo de suporte flexível e fendas faríngeas.',1],['Endossimbiose mitocondrial','Uma associação estável entre células integra metabolismo aeróbio; modelo da origem das mitocôndrias.',1],['Sinalização de desenvolvimento bilateral','Redes de sinalização ajudam a organizar eixos corporais e tecidos.',1],['Resistência a acidez','Mantém o pH interno em água ácida.',1],['Divisão celular acelerada','Reprodução mais rápida, maior custo energético.',1],['Transferência genética','Pode adquirir genes de outros micróbios.',1],['Simbiose metabólica','Troca nutrientes com outra linhagem.',1],['Citoesqueleto e fagocitose','Permite forma celular dinâmica, transporte interno e englobamento de partículas.',1],['Enzima defeituosa','Uma mutação prejudicial reduz o metabolismo.',-1]
 ],
 [
 ['Corpo hidrodinâmico','Reduz resistência ao nadar.',1],['Barbatanas peitorais largas','Melhora manobra.',1],['Cauda propulsora','Aumenta aceleração.',1],['Escamas protetoras','Reduz ferimentos superficiais.',1],['Brânquias mais eficientes','Extrai mais oxigénio dissolvido.',1],['Boca filtradora','Consome plâncton suspenso.',1],['Mandíbula de preensão','Captura presas maiores.',1],['Dentes serrilhados','Melhora corte de alimento.',1],['Linha lateral sensível','Deteta vibrações na água.',1],['Olhos de baixa luminosidade','Ajuda em águas profundas.',1],['Camuflagem por contrassombra','Dificulta deteção por predadores.',1],['Bioluminescência','Sinalização ou atração em águas escuras.',1],['Bexiga natatória','Controla flutuabilidade em certos peixes.',1],['Ossos mais robustos','Aumenta suporte estrutural.',1],['Cartilagem flexível','Reduz massa do esqueleto.',1],['Muco antimicrobiano','Protege a superfície corporal.',1],['Tolerância à salinidade','Suporta variações entre água doce e salgada.',1],['Osmorregulação eficiente','Poupa energia no equilíbrio de sais.',1],['Natação em cardume','Reduz risco individual de predação.',1],['Ovos aderentes','Fixa ovos a plantas ou rochas.',1],['Cuidado parental','Aumenta sobrevivência de parte da descendência.',1],['Desenvolvimento larvar longo','Dispersa descendentes, mas aumenta risco.',0],['Metabolismo lento','Poupa energia quando há pouco alimento.',1],['Digestão de algas','Explora recursos vegetais aquáticos.',1],['Deteção elétrica','Percebe campos elétricos próximos.',1],['Espinhos defensivos','Dificulta ser engolido.',1],['Tolerância à hipóxia','Suporta baixos níveis de oxigénio.',1],['Pulmão primitivo','Permite captar ar em águas pobres em oxigénio.',1],['Membros lobados','Apoio em fundos rasos e vegetação.',1],['Nadadeira danificada','Reduz velocidade e manobrabilidade.',-1]
 ],
 [
-['Pulmões vascularizados','Melhora captação de oxigénio atmosférico.',1],['Pele húmida permeável','Permite trocas gasosas cutâneas.',1],['Membros robustos','Suporta melhor o peso em águas rasas.',1],['Dedos alongados','Ajuda a apoiar-se no substrato.',1],['Cintura peitoral reforçada','Transfere força dos membros ao tronco.',1],['Cintura pélvica ligada à coluna','Melhora propulsão e apoio.',1],['Olhos elevados','Permite observar acima da água.',1],['Narinas dorsais','Facilita respirar junto à superfície.',1],['Olfato terrestre','Deteta alimento no ar.',1],['Audição aérea','Melhora deteção de sons fora de água.',1],['Pálpebras protetoras','Protege os olhos em ambiente aéreo.',1],['Glândulas mucosas','Mantém a pele húmida.',1],['Tolerância à dessecação','Perde água mais lentamente.',1],['Locomoção em lama','Melhora deslocação em margens.',1],['Cauda musculada','Ajuda a impulsionar-se na água.',1],['Respiração bucofaríngea','Usa movimentos da boca para ventilar.',1],['Metamorfose prolongada','A fase larvar dura mais tempo.',0],['Ovos gelatinosos','Mantêm embriões em água.',1],['Desova em poças','Aproveita águas temporárias.',0],['Vocalização simples','Facilita comunicação em época reprodutiva.',1],['Língua projetável','Captura pequenas presas.',1],['Digestão de artrópodes','Aproveita invertebrados terrestres.',1],['Camuflagem de margem','Mistura-se com lama e folhas.',1],['Toxinas cutâneas','Dissuade alguns predadores.',1],['Imunidade cutânea','Reforça defesa contra microrganismos.',1],['Dedos com membranas','Melhora natação.',1],['Tolerância a água salobra','Explora estuários.',1],['Reserva de gordura','Suporta períodos sem alimento.',1],['Coração mais eficiente','Melhora circulação durante atividade.',1],['Pele demasiado seca','Aumenta perda de água.',-1]
+['Pulmões vascularizados','Melhora captação de oxigénio atmosférico.',1],['Pele húmida permeável','Permite trocas gasosas cutâneas.',1],['Membros robustos','Suporta melhor o peso em águas rasas.',1],['Dedos alongados','Ajuda a apoiar-se no substrato.',1],['Cintura peitoral reforçada','Transfere força dos membros ao tronco.',1],['Cintura pélvica ligada à coluna','Melhora propulsão e apoio.',1],['Olhos elevados','Permite observar acima da água.',1],['Narinas dorsais','Facilita respirar junto à superfície.',1],['Olfato terrestre','Deteta alimento no ar.',1],['Audição aérea','Melhora deteção de sons fora de água.',1],['Pálpebras protetoras','Protege os olhos em ambiente aéreo.',1],['Glândulas mucosas','Mantém a pele húmida.',1],['Tolerância à dessecação','Perde água mais lentamente.',1],['Locomoção em lama','Melhora deslocação em margens.',1],['Cauda musculada','Ajuda a impulsionar-se na água.',1],['Respiração bucofaríngea','Usa movimentos da boca para ventilar.',1],['Metamorfose prolongada','A fase larvar dura mais tempo.',0],['Membranas extraembrionárias','Membranas como o âmnio protegem o embrião e reduzem a dependência de água livre.',1],['Fecundação interna','Aumenta a probabilidade de fecundação sem libertar gâmetas na água.',1],['Pele mais queratinizada','Uma barreira epidérmica mais resistente reduz a perda de água.',1],['Língua projetável','Captura pequenas presas.',1],['Digestão de artrópodes','Aproveita invertebrados terrestres.',1],['Camuflagem de margem','Mistura-se com lama e folhas.',1],['Toxinas cutâneas','Dissuade alguns predadores.',1],['Imunidade cutânea','Reforça defesa contra microrganismos.',1],['Dedos com membranas','Melhora natação.',1],['Tolerância a água salobra','Explora estuários.',1],['Rins poupadores de água','Ajustam a excreção e reduzem perdas hídricas.',1],['Coração mais eficiente','Melhora circulação durante atividade.',1],['Pele demasiado seca','Aumenta perda de água.',-1]
 ],
 [
 ['Pele queratinizada','Reduz perda de água.',1],['Pulmões compartimentados','Aumenta superfície de troca gasosa.',1],['Membros sob o corpo','Melhora locomoção terrestre.',1],['Articulações reforçadas','Suporta impactos do solo.',1],['Coluna vertebral robusta','Suporta o corpo fora de água.',1],['Garras curvas','Ajuda a agarrar substratos.',1],['Almofadas plantares','Amortece o movimento.',1],['Ovos com membranas protetoras','Embrião menos dependente de água livre.',1],['Fecundação interna','Reduz dependência de água para fecundar.',1],['Rins poupadores de água','Reduz perda hídrica.',1],['Narinas com válvula','Limita entrada de poeira.',1],['Olfato apurado','Deteta alimento e parceiros.',1],['Visão binocular','Melhora estimativa de distância.',1],['Audição direcional','Localiza sons.',1],['Dentes diferenciados','Permite explorar alimentos variados.',1],['Intestino mais longo','Melhora digestão de vegetais.',1],['Microbioma intestinal','Ajuda a decompor certos alimentos.',1],['Termorregulação comportamental','Procura sol ou sombra.',1],['Pelagem isolante','Reduz perda de calor.',1],['Pigmentação de camuflagem','Diminui deteção visual.',1],['Corrida de resistência','Melhora deslocação prolongada.',1],['Salto potente','Ultrapassa obstáculos.',1],['Escavação','Cria abrigo no solo.',1],['Defesa por espinhos','Dificulta ataques.',1],['Veneno defensivo','Desencoraja predadores.',1],['Vida social cooperativa','Partilha vigilância e recursos.',1],['Cuidado parental prolongado','Aumenta sobrevivência juvenil.',1],['Migração sazonal','Segue recursos e clima favorável.',1],['Tolerância ao calor','Suporta ambientes quentes.',1],['Desidratação rápida','Reduz desempenho em seca.',-1]
 ]];
-const names=['Vent hidrotermal','Tapete microbiano','Lago salino','Lago glacial'];
-let stage=0,map=0,pop=42,oxygen=2,time=0,stageTime=0,disease=0,diversity=3,mutCount=0,speed=1,paused=false,predators=2,food=50,agent={id:1,name:'Célula pioneira',species:'Linhagem ancestral',health:82,age:.4,alive:true},nextId=2,history=[],lineages=['Linhagem ancestral','Quimiótrofos','Fototróficos'],lastTick=Date.now();
+
+let stage=0,map=0,pop=42,oxygen=0.01,time=0,stageTime=0,disease=0,diversity=3,mutCount=0,mutationsThisStage=0,speed=1,paused=false,predators=2,food=48,ageMa=3500,agent={id:1,name:'Célula pioneira #001',species:'Comunidade microbiana ancestral',health:86,age:0.4,alive:true},nextId=2,history=[],lineages=['Quimiótrofos','Fototróficos','Decompositores'],traits=new Set(['prokaryotic','anaerobicMetabolism']),completed=[],mutationDeck=[],lastMutationName='',gameTimer=null;
+const envTraits=[
+ [{sun:false,chemical:true,marine:true,shallow:false,wet:true,lowO2:true},{sun:true,chemical:false,marine:true,shallow:true,wet:true,lowO2:false},{sun:true,chemical:false,marine:false,shallow:true,wet:true,saline:true},{sun:false,chemical:false,marine:false,shallow:true,wet:true,cold:true}],
+ [{sun:true,marine:true,shallow:true,wet:true},{sun:true,marine:true,shallow:false,wet:true},{sun:true,marine:true,shallow:true,wet:true,variableSalinity:true},{sun:false,marine:true,shallow:false,wet:true,lowFood:true}],
+ [{sun:true,marine:true,shallow:true,wet:true,edge:true},{sun:true,marine:true,shallow:true,wet:true,edge:true,floods:true},{sun:true,marine:false,shallow:true,wet:false,seasonalDry:true},{sun:true,marine:false,shallow:true,wet:true,vegetation:true}],
+ [{sun:true,marine:false,wet:true,vegetation:true},{sun:true,marine:false,wet:false,hot:true},{sun:true,marine:false,wet:false,rocky:true},{sun:true,marine:true,wet:false,saline:true}]
+];
+const stageNames=['Microscópico','Aquático','Anfíbio','Terrestre'];
+const stageDescriptions=[
+ 'Micróbios: metabolismo químico, fotossíntese, simbioses, células complexas e primeiros animais cordados.',
+ 'Vertebrados aquáticos: primeiros peixes, mandíbulas, esqueleto interno, barbatanas lobadas e respiração aérea.',
+ 'Tetrápodes de zonas húmidas: membros e dedos evoluem enquanto muitas linhagens continuam dependentes da água.',
+ 'Vertebrados terrestres: reprodução menos dependente de água livre e diversificação em ecossistemas terrestres.'
+];
+const milestones=[
+ {id:'oxygenic',stage:0,age:2800,title:'Fotossíntese oxigénica',detail:'Cianobactérias e outros fototróficos libertam oxigénio; a produção depende de luz e água.',requires:['oxygenicPhotosynthesis'],gate:()=>stage===0,missing:'Muda para Tapete microbiano (luz e água rasa) e gera a mutação de fotossíntese oxigénica.'},
+ {id:'oxygenation',stage:0,age:2400,title:'Grande Evento de Oxidação',detail:'O oxigénio passa a acumular-se no ambiente, alterando a química dos oceanos e da atmosfera.',requires:['oxygenicPhotosynthesis'],oxygen:0.25,missing:'É preciso fotossíntese oxigénica e acumulação de oxigénio.'},
+ {id:'eukaryotes',stage:0,age:1800,title:'Células eucarióticas',detail:'Endossimbiose e compartimentação celular permitem células maiores e mais complexas.',requires:['endosymbiosis','cytoskeleton'],missing:'Faltam a endossimbiose mitocondrial e um citoesqueleto funcional.'},
+ {id:'multicellularity',stage:0,age:1200,title:'Multicelularidade estável',detail:'Adesão e sinalização permitem colónias com cooperação e especialização celular.',requires:['adhesion','signaling'],prior:['eukaryotes'],missing:'Faltam adesão entre células e sinalização coordenada.'},
+ {id:'animals',stage:0,age:600,title:'Animais com tecidos',detail:'A multicelularidade animal abre caminho a células especializadas, alimentação e tecidos.',requires:[],prior:['multicellularity'],oxygen:0.7,missing:'A comunidade ainda precisa de multicelularidade e oxigénio suficiente.'},
+ {id:'bilateria',stage:0,age:560,title:'Simetria bilateral e movimento direcional',detail:'A organização do corpo ao longo de um eixo favorece locomoção orientada e cefalização.',requires:['directionalMovement','bilateralDevelopment'],prior:['animals'],missing:'Faltam movimentos direcionais e sinais de organização bilateral.'},
+ {id:'chordates',stage:0,age:540,title:'Antepassados dos cordados',detail:'Notocorda e fendas faríngeas surgem numa linhagem de animais marinhos.',requires:['notochord'],prior:['bilateria'],missing:'É necessária a adaptação de notocorda e fendas faríngeas.'},
+ {id:'firstFish',stage:0,age:520,title:'Primeiros vertebrados aquáticos',detail:'Aparecem pequenos vertebrados sem mandíbulas; a evidência fóssil mais antiga é fragmentária.',requires:['notochord'],prior:['chordates'],gate:()=>envTraits[0][map].marine,missing:'Mantém a linhagem num habitat marinho e completa os passos dos cordados.'},
+ {id:'jaws',stage:1,age:450,title:'Vertebrados com mandíbulas',detail:'As mandíbulas modificam estruturas dos arcos faríngeos e ampliam as formas de alimentação.',requires:['jaws'],prior:['firstFish'],missing:'Gera a mutação de mandíbula de preensão na fase aquática.'},
+ {id:'bonyFish',stage:1,age:420,title:'Diversificação de peixes ósseos',detail:'Esqueletos mineralizados e diferentes estratégias de natação e alimentação diversificam-se.',requires:['bonySkeleton'],prior:['jaws'],missing:'É necessária a mutação de reforço do esqueleto ósseo.'},
+ {id:'lobeFins',stage:1,age:395,title:'Peixes de barbatanas lobadas',detail:'Barbatanas musculadas com ossos internos oferecem novas possibilidades de apoio e manobra.',requires:['lobeFins'],prior:['bonyFish'],missing:'Gera a mutação de membros/barbatanas lobadas.'},
+ {id:'airBreathing',stage:1,age:380,title:'Respiração aérea em peixes',detail:'Algumas linhagens aquáticas conseguem respirar ar, uma adaptação útil em águas pobres em oxigénio.',requires:['lungs'],prior:['lobeFins'],gate:()=>map===2||map===0,missing:'Muda para o estuário ou recife raso e desenvolve um pulmão primitivo.'},
+ {id:'tetrapods',stage:1,age:370,title:'Primeiros tetrápodes',detail:'Membros com dedos aparecem em animais ainda fortemente ligados à água; não é ainda vida terrestre plena.',requires:['supportingFins','lobeFins','lungs'],prior:['airBreathing'],gate:()=>map===2,missing:'Explora um estuário e combina barbatanas de apoio, barbatanas lobadas e respiração aérea.'},
+ {id:'landLocomotion',stage:2,age:340,title:'Locomoção terrestre mais eficaz',detail:'Membros robustos, dedos e cinturas reforçadas ajudam a suportar o corpo fora de água.',requires:['robustLimbs','digits','shoulderGirdle','pelvis'],prior:['tetrapods'],gate:()=>map===1||map===2,missing:'Na margem/poças sazonais, desenvolve membros robustos, dedos e cinturas de suporte.'},
+ {id:'amniotes',stage:2,age:320,title:'Reprodução menos dependente de água livre',detail:'Membranas extraembrionárias, fecundação interna e conservação de água permitem o sucesso dos primeiros amniotas.',requires:['amnioticMembranes','internalFertilization','waterSavingKidneys','keratinizedSkin'],prior:['landLocomotion'],missing:'Faltam membranas extraembrionárias, fecundação interna, pele protetora e rins poupadores de água.'}
+];
+const traitMap={
+ 'Quimiossíntese melhorada':'chemosynthesis','Fotossíntese anoxigénica':'anoxygenicPhotosynthesis','Fotossíntese oxigénica':'oxygenicPhotosynthesis',
+ 'Endossimbiose mitocondrial':'endosymbiosis','Citoesqueleto e fagocitose':'cytoskeleton','Matriz extracelular adesiva':'adhesion',
+ 'Quorum sensing':'signaling','Movimento ciliar direcional':'directionalMovement','Sinalização de desenvolvimento bilateral':'bilateralDevelopment',
+ 'Notocorda e fendas faríngeas':'notochord','Membrana mais flexível':'flexibleMembrane','Reparação de ADN':'dnaRepair','Fixação de azoto':'nitrogenFixation',
+ 'Mandíbula de preensão':'jaws','Ossos mais robustos':'bonySkeleton','Membros lobados':'lobeFins','Pulmão primitivo':'lungs',
+ 'Barbatanas peitorais largas':'supportingFins','Tolerância à hipóxia':'hypoxiaTolerance','Brânquias mais eficientes':'efficientGills',
+ 'Pulmões vascularizados':'lungs','Membros robustos':'robustLimbs','Dedos alongados':'digits','Cintura peitoral reforçada':'shoulderGirdle',
+ 'Cintura pélvica ligada à coluna':'pelvis','Tolerância à dessecação':'waterLossTolerance','Membranas extraembrionárias':'amnioticMembranes',
+ 'Fecundação interna':'internalFertilization','Rins poupadores de água':'waterSavingKidneys','Pele mais queratinizada':'keratinizedSkin',
+ 'Pele húmida permeável':'skinGasExchange','Respiração bucofaríngea':'buccalPumping'
+};
+const $=id=>document.getElementById(id);
 const rand=(a,b)=>Math.random()*(b-a)+a, pick=a=>a[Math.floor(Math.random()*a.length)];
-function log(msg){history.unshift('<div>⏱ '+msg+'</div>');history=history.slice(0,32);$('log').innerHTML=history.join('')}
-function initMaps(){ $('mapSelect').innerHTML=stages[stage].maps.map((m,i)=>'<option value="'+i+'">'+m[0]+'</option>').join('');$('mapSelect').value=map}
-function setStage(s){stage=s;stageTime=0;map=0;initMaps();$('stageTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.stage===s));$('stageTitle').textContent=stages[s].name;$('epoch').textContent=stages[s].epoch;$('viewLabel').textContent=stages[s].view;$('mapDescription').textContent=stages[s].maps[0][1];log('A expedição mudou para '+stages[s].name+'.')}
-$('stageTabs').addEventListener('click',e=>{let b=e.target.closest('button[data-stage]');if(b)setStage(+b.dataset.stage)});
-$('mapSelect').onchange=e=>{map=+e.target.value;$('mapDescription').textContent=stages[stage].maps[map][1];log('Mapa alterado: '+stages[stage].maps[map][0]+'.')};
-function transferAgent(){agent.alive=false;let old=agent.name;agent={id:nextId++,name:pick(['Nómada','Faísca','Íris','Marea','Pioneiro','Eco'])+' #'+nextId,species:pick(lineages),health:Math.round(rand(58,94)),age:rand(.1,1.2),alive:true};$('transferNotice').textContent='A consciência simulada passou de '+old+' para '+agent.name+'.';log('<span class="dead">O organismo acompanhado morreu.</span> GAIA transferiu o acompanhamento para '+agent.name+' ('+agent.species+').')}
-function evolve(){let m=pick(mutations[stage]);mutCount++;let roll=Math.random(),effect=m[2];if(effect===1&&roll<.22)effect=-1;if(effect===0)effect=roll<.45?1:roll<.8?0:-1;if(effect===-1&&roll<.2)effect=0;let label=effect>0?'vantajosa neste ambiente':effect<0?'prejudicial neste ambiente':'quase neutra';agent.health=Math.max(5,Math.min(100,agent.health+(effect>0?rand(2,12):effect<0?-rand(8,22):rand(-2,3))));pop=Math.max(1,Math.round(pop+(effect>0?rand(1,8):effect<0?-rand(0,6):rand(-2,3))));$('lastMutation').innerHTML='<b>'+m[0]+'</b><p>'+m[1]+' <strong>Resultado: '+label+'.</strong></p>'; $('mutationCount').textContent=mutCount+' mutações geradas';log('Mutação aleatória: '+m[0]+' — '+label+'.');if(agent.health<=8)transferAgent();update()}
+function log(msg){history.unshift('<div>⏱ '+msg+'</div>');history=history.slice(0,36);$('log').innerHTML=history.join('')}
+function fmtAge(v){return Math.max(0,Math.round(v)).toLocaleString('pt-PT')+' Ma';}
+function hasAll(a=[]){return a.every(t=>traits.has(t));}
+function allDone(a=[]){return a.every(id=>completed.includes(id));}
+function currentEnv(){return envTraits[stage][map]||{};}
+function makeDeck(){mutationDeck=mutations[stage].map((m,i)=>i);}
+function setStage(s,reason){
+ const old=stage;stage=s;stageTime=0;map=0;makeDeck();
+ $('mapSelect').innerHTML=stages[stage].maps.map((m,i)=>'<option value="'+i+'">'+m[0]+'</option>').join('');
+ $('mapSelect').value='0';$('stageTitle').textContent=stages[s].name;$('epoch').textContent=stages[s].epoch;$('viewLabel').textContent=stages[s].view;
+ $('mapDescription').textContent=stages[s].maps[0][1];$('mapSelect').disabled=false;
+ $('transferNotice').textContent='A IA continua a acompanhar um organismo vivo.';
+ log('<strong>TRANSIÇÃO EVOLUTIVA:</strong> '+stageNames[old]+' → '+stageNames[s]+'. '+reason);
+ renderProgress();update();
+}
+function renderProgress(){
+ const states=stageNames.map((n,i)=>'<div class="evo-stage '+(i<stage?'done':i===stage?'current':'')+'"><strong>'+(i<stage?'✓ ':i===stage?'● ':'🔒 ')+n+'</strong>'+(i<stage?'Fase ultrapassada':i===stage?'Em evolução':'Bloqueada por pré-requisitos')+'</div>');
+ $('evolutionPath').innerHTML=states.join('');
+ const next=milestones.find(m=>!completed.includes(m.id));
+ if(!next){$('evoSummary').innerHTML='<b>Etapa evolutiva:</b> '+stageNames[stage]+'. Todos os grandes marcos previstos foram alcançados; a biodiversidade continua a diversificar-se.';return;}
+ const missing=[];
+ (next.requires||[]).filter(t=>!traits.has(t)).forEach(t=>missing.push(t.replace(/([A-Z])/g,' $1').toLowerCase()));
+ (next.prior||[]).filter(id=>!completed.includes(id)).forEach(id=>missing.push(milestones.find(x=>x.id===id)?.title||id));
+ if(next.oxygen&&oxygen<next.oxygen)missing.push('oxigénio acima de '+next.oxygen+'%');
+ if(next.gate&&!next.gate())missing.push(next.missing||'habitat adequado');
+ const dateText=ageMa>next.age?'A janela geológica ainda não chegou; referência ~'+next.age+' Ma.':'Janela geológica ultrapassada; aguarda os pré-requisitos.';
+ $('evoSummary').innerHTML='<b>Etapa evolutiva:</b> '+stageNames[stage]+'. <b>Próximo marco:</b> '+next.title+'.<br>'+dateText+'<br><b>Condições por completar:</b> '+(missing.length?missing.join(' · '):'condições biológicas e ecológicas quase satisfeitas')+'.';
+ const list=milestones.map((m,i)=>{const done=completed.includes(m.id),isNext=!done&&milestones.find(x=>!completed.includes(x))?.id===m.id;return '<div class="milestone '+(done?'done':isNext?'next':'')+'"><strong>'+(done?'✓ ':isNext?'◉ ':'🔒 ')+m.title+'</strong><small>Referência: ~'+m.age+' Ma · '+(done?'alcançado':isNext?'próximo marco':'aguarda marcos anteriores')+'</small></div>'}).join('');
+ $('milestoneList').innerHTML=list;
+}
+function setMap(i){
+ map=i;$('mapSelect').value=String(map);$('mapDescription').textContent=stages[stage].maps[map][1];
+ log('Habitat alterado: '+stages[stage].maps[map][0]+'. O ambiente influencia a seleção natural e o sucesso das adaptações.');
+ renderProgress();update();
+}
+function transferAgent(){
+ const old=agent.name;agent.alive=false;
+ agent={id:nextId,name:pick(['Nómada','Faísca','Íris','Marea','Pioneiro','Eco','Sargaço','Lume'])+' #'+nextId,species:pick(lineages),health:Math.round(rand(62,95)),age:rand(.05,.4),alive:true};nextId++;
+ $('transferNotice').textContent='O indivíduo '+old+' morreu; a IA passou a acompanhar '+agent.name+'.';
+ log('<span class="dead">O organismo acompanhado morreu.</span> A consciência simulada passou para '+agent.name+' ('+agent.species+').');
+}
+function acquireTrait(trait){if(!trait)return false;if(traits.has(trait))return false;traits.add(trait);return true;}
+function evolve(){
+ if(paused){log('Retoma a simulação antes de introduzir uma mutação.');return;}
+ if(!mutationDeck.length){makeDeck();log('As 30 possibilidades da fase foram percorridas; a amostragem aleatória recomeçou.');}
+ const ix=Math.floor(Math.random()*mutationDeck.length),mi=mutationDeck.splice(ix,1)[0],m=mutations[stage][mi];
+ mutationsThisStage++;mutCount++;
+ let chance=Math.random(),effect=m[2]===-1?(chance<.62?-1:chance<.87?0:1):m[2]===0?(chance<.25?1:chance<.78?0:-1):(chance<.7?1:chance<.9?0:-1);
+ const env=currentEnv(),trait=traitMap[m[0]];
+ let environmentBlock=false;
+ if(trait==='oxygenicPhotosynthesis'&&!env.sun){effect=-1;environmentBlock=true;}
+ if(trait==='lungs'&&stage===2&&!(env.wet||env.edge)){effect=-1;environmentBlock=true;}
+ if(trait==='amnioticMembranes'&&!env.edge&&!env.seasonalDry){effect=0;}
+ const gained=effect>=0?acquireTrait(trait):false;
+ const label=effect>0?'vantajosa neste ambiente':effect<0?'prejudicial neste ambiente':'quase neutra';
+ agent.health=Math.max(8,Math.min(100,agent.health+(effect>0?rand(2,9):effect<0?-rand(6,16):rand(-2,3))));
+ pop=Math.max(8,Math.round(pop+(effect>0?rand(1,6):effect<0?-rand(0,4):rand(-1,2))));
+ if(gained)log('<strong>Adaptação estabelecida na população:</strong> '+m[0]+'.');
+ else if(environmentBlock)log('A mutação '+m[0]+' não se estabeleceu: o habitat atual não fornece as condições necessárias.');
+ $('lastMutation').innerHTML='<b>'+m[0]+'</b><p>'+m[1]+' <strong>Resultado: '+label+'.</strong>'+(gained?'<br><span style="color:#83e5bd">Adaptação incorporada à população.</span>':environmentBlock?'<br><span class="notice">Muda de habitat para favorecer esta adaptação.</span>':'')+'</p>';
+ $('mutationCount').textContent=mutCount+' mutações · '+mutationsThisStage+'/30 nesta fase';
+ if(agent.health<=8)transferAgent();
+ log('Mutação aleatória: '+m[0]+' — '+label+'.');
+ checkMilestones();renderProgress();update();
+}
+function unlockMilestone(m){
+ completed.push(m.id);
+ lineages.push(m.title);
+ diversity=Math.max(diversity,lineages.length);
+ log('<strong>NOVO MARCO:</strong> '+m.title+' — '+m.detail+' <span class="notice">(~'+fmtAge(ageMa)+', na simulação)</span>');
+ if(m.id==='oxygenic')oxygen=Math.max(oxygen,.03);
+ if(m.id==='firstFish'){setStage(1,'A linhagem de vertebrados aquáticos surgiu após a evolução de células complexas, animais e cordados.');return;}
+ if(m.id==='tetrapods'){setStage(2,'Os primeiros tetrápodes mantêm brânquias ou hábitos aquáticos em várias linhagens: membros não significam independência da água.');return;}
+ if(m.id==='amniotes'){setStage(3,'A combinação de adaptações reprodutivas e fisiológicas permite uma vida vertebrada muito menos dependente de água livre.');return;}
+ renderProgress();update();
+}
+function checkMilestones(){
+ let safety=0;
+ while(safety++<milestones.length){
+   const m=milestones.find(x=>!completed.includes(x.id));
+   if(!m)break;
+   const okAge=ageMa<=m.age,okTraits=hasAll(m.requires||[]),okPrior=allDone(m.prior||[]),okOxygen=oxygen>=(m.oxygen||0),okGate=!m.gate||m.gate();
+   if(okAge&&okTraits&&okPrior&&okOxygen&&okGate){unlockMilestone(m);if(stage!==m.stage&&m.id!=='firstFish'&&m.id!=='tetrapods'&&m.id!=='amniotes')continue;if(m.id==='firstFish'||m.id==='tetrapods'||m.id==='amniotes')break;continue;}
+   break;
+ }
+}
+function ecologyText(){
+ const env=currentEnv();
+ const base=stage===0?'Micróbios ocupam tapetes, rochas e água; quimiossíntese e fotossíntese alimentam redes microbianas.':
+ stage===1?'Plâncton, algas, detritos e presas sustentam vertebrados aquáticos; brânquias extraem oxigénio dissolvido.':
+ stage===2?'Margens, deltas e poças sazonais favorecem animais que alternam alimentação e respiração na água e no ar.':
+ 'Produtores terrestres, detritívoros e predadores formam redes alimentares; água, solo e reprodução condicionam a distribuição.';
+ const stresses=[];
+ if(food<20)stresses.push('escassez de alimento');
+ if(disease>25)stresses.push('transmissão de doença elevada');
+ if(predators>5)stresses.push('forte pressão de predação');
+ if(oxygen<.4&&stage<2)stresses.push('oxigénio ambiental reduzido');
+ if(env.seasonalDry)stresses.push('alternância sazonal entre água e seca');
+ if(env.lowO2)stresses.push('água pobre em oxigénio');
+ return base+'<p><b>Pressões atuais:</b> '+(stresses.length?stresses.join(' · '):'condições relativamente estáveis')+'.</p>';
+}
+function update(){
+ $('population').textContent=pop.toLocaleString('pt-PT');$('popLabel').textContent='População: '+pop.toLocaleString('pt-PT');
+ $('diversity').textContent=diversity;$('oxygen').textContent=(oxygen<1?oxygen.toFixed(2):oxygen.toFixed(1))+'%';
+ $('time').textContent=fmtAge(ageMa);$('speciesCount').textContent=lineages.length+' linhagens';
+ $('agentName').innerHTML='<b>'+agent.name+'</b>';$('agentSpecies').textContent='Linhagem: '+agent.species;
+ $('healthBar').style.width=agent.health+'%';$('healthLabel').textContent='Saúde '+Math.round(agent.health)+'%';$('ageLabel').textContent='Idade '+agent.age.toFixed(1);
+ $('ecology').innerHTML='Alimento disponível: '+Math.round(food)+'%<div class="bar"><i style="width:'+food+'%"></i></div>Pressão de predação: '+predators+' · Oxigénio: '+oxygen.toFixed(2)+'%<p>Pressão de doença: '+Math.round(disease)+'%<div class="bar"><i style="width:'+disease+'%;background:#df8b80"></i></div></p><p>'+ecologyText()+'</p><p>Adaptações estabelecidas: '+traits.size+' · Mutação seguinte: aleatória (sem escolha).</p>';
+ $('agentThought').textContent=stage===0?'A explorar fontes de energia e a responder a gradientes químicos, luz e disponibilidade de nutrientes.':stage===1?'A procurar alimento, evitar predadores e adaptar-se à salinidade e ao oxigénio da água.':stage===2?'A explorar margens húmidas; respirar ar e água e suportar o corpo são desafios distintos.':'A procurar alimento, abrigo e parceiros num ambiente onde a conservação de água é vital.';
+ $('status').textContent=paused?'Simulação pausada':stageNames[stage]+' · '+fmtAge(ageMa);
+ $('tree').innerHTML=lineages.slice(-18).map((n,i)=>'<div>↳ '+n+(i===0?' · ramo ancestral':' · ramo '+(lineages.length-18+i+1))+'</div>').join('');
+ renderProgress();
+}
+function simulateTick(){
+ if(paused)return;
+ for(let z=0;z<speed;z++){
+   const dt=rand(2.2,5.2);
+   ageMa=Math.max(0,ageMa-dt);time+=dt;stageTime+=dt;
+   const env=currentEnv();
+   if(traits.has('oxygenicPhotosynthesis'))oxygen=Math.min(21,oxygen+dt*(env.sun?.00125:.00022));
+   const productivity=(traits.has('oxygenicPhotosynthesis')&&env.sun?1.4:traits.has('chemosynthesis')&&env.chemical?1.1:.7);
+   food=Math.max(0,Math.min(100,food+rand(-.8,.4)+productivity*.18-(pop/400)));
+   if(food>58&&Math.random()<.25)pop+=Math.round(rand(1,4));
+   if(food<17&&Math.random()<.3)pop=Math.max(8,pop-Math.round(rand(1,5)));
+   if(pop>120&&Math.random()<.025){pop=Math.round(pop*.97);log('Competição por espaço e recursos limita o crescimento populacional.');}
+   if(Math.random()<.012&&pop>25&&disease<70){disease=Math.min(100,disease+rand(4,10));}
+   if(disease>0){const transmission=(pop/100)*(disease/100)*.18;pop=Math.max(8,pop-Math.round(transmission*4));disease=Math.max(0,disease-rand(.1,.45));if(Math.random()<disease/450)agent.health=Math.max(0,agent.health-rand(1,4));}
+   if(Math.random()<.03&&oxygen<21)oxygen=Math.min(21,oxygen+.001);
+   if(predators>0&&Math.random()<.09)pop=Math.max(8,pop-Math.round(predators/3));
+   const stress=(food<18?1.8:0)+(disease>50?1.3:0)+(predators>7?1.1:0);
+   agent.health=Math.max(0,Math.min(100,agent.health+rand(-1.5,1.3)+(food>45?.25:-.3)-stress*.15));
+   agent.age+=dt/50;
+   if(agent.health<=0||Math.random()<.0007)transferAgent();
+   if(pop>90&&diversity<18&&Math.random()<.012){diversity++;const branch=pick(['Filtradores','Caçadores','Escavadores','Simbiontes','Nadadores rápidos','Colonizadores de margem','Generalistas','Detritívoros','Predadores de emboscada']);lineages.push(branch);log('Divergência ecológica: a população sustenta a linhagem '+branch+'.');}
+   checkMilestones();
+ }
+ update();
+}
+$('mapSelect').innerHTML=stages[0].maps.map((m,i)=>'<option value="'+i+'">'+m[0]+'</option>').join('');
+$('mapSelect').onchange=e=>setMap(+e.target.value);
 $('mutate').onclick=evolve;
-$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Retomar':'Ⅱ Pausar';$('status').textContent=paused?'Simulação pausada':'Ecossistema ativo'};
-$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='Velocidade ×'+speed};
-$('predator').onclick=()=>{predators++;pop=Math.max(1,pop-Math.round(rand(2,7)));log('Novo predador introduzido. A pressão de predação aumentou.');update()};
-$('food').onclick=()=>{food=Math.min(100,food+25);pop+=Math.round(rand(2,6));log('Pulso de nutrientes: aumentou temporariamente o alimento disponível.');update()};$('outbreak').onclick=()=>{disease=Math.min(100,disease+rand(25,55));log('Doença introduzida no modelo: transmissão depende de contacto, suscetibilidade e ambiente.');update()};$('fusion').onclick=()=>{if(Math.random()<.65){diversity++;let n='Consórcio simbiótico '+diversity;lineages.push(n);log('Fusão simbiótica: duas linhagens estabelecem uma associação metabólica estável.')}else{pop=Math.max(1,pop-3);log('Tentativa de fusão falhada: incompatibilidade metabólica.')}update()};
-$('reset').onclick=()=>{if(confirm('Reiniciar a simulação e perder esta evolução?'))location.reload()};
-function update(){ $('population').textContent=pop;$('popLabel').textContent='População: '+pop;$('diversity').textContent=diversity;$('oxygen').textContent=oxygen.toFixed(1)+'%';$('time').textContent=time.toFixed(1)+' Ma';$('speciesCount').textContent=lineages.length+' linhagens';$('agentName').innerHTML='<b>'+agent.name+'</b>';$('agentSpecies').textContent='Linhagem: '+agent.species;$('healthBar').style.width=agent.health+'%';$('healthLabel').textContent='Saúde '+Math.round(agent.health)+'%';$('ageLabel').textContent='Idade '+agent.age.toFixed(1);$('ecology').innerHTML='Alimento disponível: '+Math.round(food)+'%<div class="bar"><i style="width:'+food+'%"></i></div>Pressão de predação: '+predators+' · Oxigénio: '+oxygen.toFixed(1)+'%<p>Pressão de doença: '+Math.round(disease)+'%<div class="bar"><i style="width:'+disease+'%;background:#df8b80"></i></div></p><p>'+ (stage===0?'Micróbios obtêm energia por luz, reações químicas ou matéria orgânica; bactérias podem dividir-se por fissão binária e trocar genes horizontalmente.':stage===1?'Organismos aquáticos consomem plâncton, algas, detritos ou presas; ovos e larvas dispersam-se pelas correntes.':stage===2?'A alimentação combina pequenos invertebrados e recursos aquáticos; pele húmida e pulmões simples podem complementar trocas gasosas.':'A cadeia alimentar inclui produtores, herbívoros, predadores e decompositores; água, abrigo e reprodução influenciam o sucesso.')+'</p><p>'+(disease>20?'Surto ativo: transmissão favorecida por contacto, densidade e hospedeiros suscetíveis.':food<20?'Escassez: a competição por nutrientes intensifica-se.':predators>5?'Muitos predadores: seleção por fuga, abrigo e defesa.':'A comunidade recicla nutrientes e compete por recursos.')+'</p>';$('tree').innerHTML=lineages.map((n,i)=>'<div>↳ '+n+(i===0?' · ancestral':' · ramo '+i)+'</div>').join('')}
-function tick(){if(paused)return;for(let i=0;i<speed;i++){time+=stage===0?rand(2,15):rand(.05,.7);stageTime+=stage===0?rand(2,15):rand(.05,.7);agent.age+=.03;food=Math.max(0,food-rand(.1,.8));if(food>55&&Math.random()<.14)pop+=Math.round(rand(1,4));if(food<15&&Math.random()<.22)pop=Math.max(1,pop-Math.round(rand(1,4)));if(Math.random()<.018&&pop>25&&disease<65){disease=Math.min(100,disease+rand(4,12));log('Surto emergente: um microrganismo patogénico encontrou hospedeiros suscetíveis.');}if(disease>0){let impact=disease/100*.025;pop=Math.max(1,pop-Math.round(impact*pop));disease=Math.max(0,disease-.18);if(Math.random()<.02)agent.health=Math.max(0,agent.health-rand(1,5));}if(Math.random()<.06)oxygen=Math.min(21,oxygen+rand(.01,.08));if(predators>0&&Math.random()<.08)pop=Math.max(1,pop-Math.round(predators/2));agent.health=Math.max(0,Math.min(100,agent.health+rand(-2.2,1.5)+(food>45?.4:-.8)));if(agent.health<=0||Math.random()<.0015){transferAgent()}if(pop>95&&diversity<12&&Math.random()<.012){diversity++;let branch=pick(['Caçadores','Filtradores','Escavadores','Simbiontes','Nadadores rápidos','Colonizadores de margem','Generalistas']);lineages.push(branch);log('Especiação simulada: surgiu a linhagem '+branch+'.')}if(stage<3&&stageTime>(stage===0?1200:stage===1?300:90)&&pop>24&&Math.random()<.018){setStage(stage+1);log('Uma linhagem adquiriu características que permitem explorar a fase seguinte.');break}}update()}
-function draw(){const c=$('world'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);let water=stage<3||map===0||map===1||map===2;let grd=x.createLinearGradient(0,0,0,h);if(stage===0){grd.addColorStop(0,'#164c50');grd.addColorStop(1,'#071c27')}else if(stage===1){grd.addColorStop(0,'#1685a0');grd.addColorStop(1,'#062b48')}else if(stage===2){grd.addColorStop(0,'#4b8b73');grd.addColorStop(1,'#1b493d')}else{grd.addColorStop(0,'#789b61');grd.addColorStop(1,'#473c2b')}x.fillStyle=grd;x.fillRect(0,0,w,h);if(stage===0){for(let i=0;i<20;i++){x.fillStyle='rgba(240,185,75,.12)';x.beginPath();x.ellipse((i*73+20)%w,(i*39+35)%h,rand(12,40),rand(7,25),0,0,7);x.fill()}}else{for(let i=0;i<18;i++){let px=(i*67+25)%w,py=(i*43+70)%h;x.strokeStyle=stage===3?'#27472b':'#8bd4c0';x.globalAlpha=.4;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+20,py-45,px+38,py);x.stroke();x.globalAlpha=1}}for(let i=0;i<Math.min(pop,100);i++){let px=(i*137+Math.sin(i*8+time)*35+500)%w,py=(i*71+Math.cos(i*3+time)*25+250)%h,r=stage===0?rand(3,8):rand(7,17);x.save();x.translate(px,py);x.rotate(Math.sin(i+time)*.4);x.fillStyle=i===0?'#f2d17e':['#7de0ba','#75b7d2','#e1a77b','#a8d87d'][i%4];if(stage===0){x.beginPath();x.ellipse(0,0,r*1.6,r,0,0,Math.PI*2);x.fill();x.strokeStyle='#d5fff0';x.beginPath();x.moveTo(-r*2,0);x.quadraticCurveTo(-r*3,Math.sin(time+i)*8,-r*4,0);x.stroke()}else if(stage===1){x.beginPath();x.ellipse(0,0,r*1.4,r*.75,0,0,7);x.fill();x.beginPath();x.moveTo(-r,0);x.lineTo(-r*2,-r);x.lineTo(-r*2,r);x.fill()}else if(stage===2){x.beginPath();x.ellipse(0,0,r*1.2,r*.65,0,0,7);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=5;for(let a of [-1,1]){x.beginPath();x.moveTo(a*r*.5,r*.4);x.lineTo(a*r,r*1.4);x.stroke()}}else{x.beginPath();x.ellipse(0,0,r*1.2,r*.7,0,0,7);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=5;for(let a of [-1,1]){x.beginPath();x.moveTo(a*r*.4,r*.4);x.lineTo(a*r*.7,r*1.5);x.stroke()}}if(i===0){x.strokeStyle='#fff4ba';x.lineWidth=2;x.beginPath();x.arc(0,0,r*2.2,0,7);x.stroke()}x.restore()}for(let i=0;i<predators;i++){let px=(i*213+100)%w,py=(i*127+100)%h;x.fillStyle='#ed8e83';x.beginPath();x.moveTo(px+15,py);x.lineTo(px-13,py-10);x.lineTo(px-13,py+10);x.fill()}requestAnimationFrame(draw)}
-for(let i=0;i<4;i++){}initMaps();setStage(0);log('GAIA iniciou o acompanhamento de um organismo fundador.');log('Comunidade inicial: quimiótrofos, fototróficos e decompositores.');update();draw();setInterval(tick,1000);
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Retomar':'Ⅱ Pausar';$('status').textContent=paused?'Simulação pausada':stageNames[stage]+' · '+fmtAge(ageMa);};
+$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='Velocidade ×'+speed;};
+$('predator').onclick=()=>{predators++;pop=Math.max(8,pop-Math.round(rand(2,7)));log('Novo predador introduzido. A pressão de predação aumentou.');update();};
+$('food').onclick=()=>{food=Math.min(100,food+25);pop+=Math.round(rand(2,6));log('Pulso de nutrientes: aumentou temporariamente o alimento disponível.');update();};
+$('outbreak').onclick=()=>{disease=Math.min(100,disease+rand(25,55));log('Doença introduzida: a transmissão depende da densidade, do contacto e da suscetibilidade dos hospedeiros.');update();};
+$('fusion').onclick=()=>{if(Math.random()<.65){diversity++;const n='Consórcio simbiótico '+diversity;lineages.push(n);traits.add('symbiosis');log('Simbiose: duas linhagens estabelecem uma troca metabólica; a associação pode persistir se for vantajosa.');}else{pop=Math.max(8,pop-3);log('Tentativa de simbiose falhada: incompatibilidade metabólica.');}update();};
+$('reset').onclick=()=>{if(confirm('Reiniciar a simulação e perder esta evolução?'))location.reload();};
+function draw(){
+ const c=$('world'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);
+ const grd=x.createLinearGradient(0,0,0,h);
+ if(stage===0){grd.addColorStop(0,'#164c50');grd.addColorStop(1,'#071c27');}
+ else if(stage===1){grd.addColorStop(0,'#1685a0');grd.addColorStop(1,'#062b48');}
+ else if(stage===2){grd.addColorStop(0,'#4b8b73');grd.addColorStop(1,'#1b493d');}
+ else{grd.addColorStop(0,'#789b61');grd.addColorStop(1,'#473c2b');}
+ x.fillStyle=grd;x.fillRect(0,0,w,h);
+ if(stage===0){
+   for(let i=0;i<25;i++){x.fillStyle='rgba(240,185,75,.12)';x.beginPath();x.ellipse((i*73+20)%w,(i*39+35)%h,12+(i%5)*5,7+(i%4)*4,0,0,7);x.fill();}
+   if(map===1){x.fillStyle='rgba(141,220,170,.12)';x.fillRect(0,h*.68,w,h*.32);}
+ }else{
+   if(stage===2||stage===3){x.fillStyle='rgba(80,112,64,.55)';x.fillRect(0,h*.8,w,h*.2);}
+   for(let i=0;i<18;i++){let px=(i*67+25)%w,py=(i*43+70)%h;x.strokeStyle=stage===3?'#27472b':'#8bd4c0';x.globalAlpha=.4;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+20,py-45,px+38,py);x.stroke();x.globalAlpha=1;}
+ }
+ const count=Math.min(pop,100);
+ for(let i=0;i<count;i++){
+   const px=(i*137+Math.sin(i*8+time*.02)*35+500)%w,py=(i*71+Math.cos(i*3+time*.025)*25+250)%h,r=stage===0?3+(i%5):7+(i%8);
+   x.save();x.translate(px,py);x.rotate(Math.sin(i+time*.02)*.4);x.fillStyle=i===0?'#f2d17e':['#7de0ba','#75b7d2','#e1a77b','#a8d87d'][i%4];
+   if(stage===0){x.beginPath();x.ellipse(0,0,r*1.6,r,0,0,Math.PI*2);x.fill();x.strokeStyle='#d5fff0';x.beginPath();x.moveTo(-r*2,0);x.quadraticCurveTo(-r*3,Math.sin(time+i)*8,-r*4,0);x.stroke();}
+   else if(stage===1){x.beginPath();x.ellipse(0,0,r*1.4,r*.75,0,0,7);x.fill();x.beginPath();x.moveTo(-r,0);x.lineTo(-r*2,-r);x.lineTo(-r*2,r);x.fill();if(traits.has('jaws')){x.strokeStyle='#f6d7a3';x.beginPath();x.moveTo(r*.7,0);x.lineTo(r*1.1,2);x.stroke();}}
+   else if(stage===2){x.beginPath();x.ellipse(0,0,r*1.2,r*.65,0,0,7);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=5;for(let a of [-1,1]){x.beginPath();x.moveTo(a*r*.5,r*.4);x.lineTo(a*r,r*1.4);x.stroke();}}
+   else{x.beginPath();x.ellipse(0,0,r*1.2,r*.7,0,0,7);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=5;for(let a of [-1,1]){x.beginPath();x.moveTo(a*r*.4,r*.4);x.lineTo(a*r*.7,r*1.5);x.stroke();}if(traits.has('keratinizedSkin')){x.fillStyle='rgba(230,220,180,.5)';x.beginPath();x.arc(r*.3,-r*.2,2,0,7);x.fill();}}
+   if(i===0){x.strokeStyle='#fff4ba';x.lineWidth=2;x.beginPath();x.arc(0,0,r*2.2,0,7);x.stroke();}
+   x.restore();
+ }
+ for(let i=0;i<predators;i++){let px=(i*213+100)%w,py=(i*127+100)%h;x.fillStyle='#ed8e83';x.beginPath();x.moveTo(px+15,py);x.lineTo(px-13,py-10);x.lineTo(px-13,py+10);x.fill();}
+ requestAnimationFrame(draw);
+}
+makeDeck();$('stageTitle').textContent=stages[0].name;$('epoch').textContent=stages[0].epoch;$('viewLabel').textContent=stages[0].view;$('mapDescription').textContent=stages[0].maps[0][1];
+$('mutationCount').textContent='0 mutações · 0/30 nesta fase';
+log('GAIA iniciou o acompanhamento de uma comunidade microbiana há cerca de 3 500 milhões de anos.');
+log('Começa num ambiente hidrotermal: metabolismo químico, pouca disponibilidade de oxigénio e ecossistemas microbianos.');
+renderProgress();update();draw();gameTimer=setInterval(simulateTick,1000);
 </script></body></html>
